@@ -1,0 +1,131 @@
+{
+	"id": "pbc_512890006",
+	"listRule": "user.id = @request.auth.id",
+	"viewRule": "user.id = @request.auth.id",
+	"createRule": "user.id = @request.auth.id",
+	"updateRule": "user.id = @request.auth.id",
+	"deleteRule": null,
+	"name": "user_devices",
+	"type": "base",
+	"fields": [
+		{
+			"autogeneratePattern": "[a-z0-9]{15}",
+			"hidden": false,
+			"id": "text3208210256",
+			"max": 15,
+			"min": 15,
+			"name": "id",
+			"pattern": "^[a-z0-9]+$",
+			"presentable": false,
+			"primaryKey": true,
+			"required": true,
+			"system": true,
+			"type": "text"
+		},
+		{
+			"autogeneratePattern": "",
+			"hidden": false,
+			"id": "text2915035553",
+			"max": 0,
+			"min": 0,
+			"name": "deviceId",
+			"pattern": "",
+			"presentable": false,
+			"primaryKey": false,
+			"required": true,
+			"system": false,
+			"type": "text"
+		},
+		{
+			"cascadeDelete": true,
+			"collectionId": "_pb_users_auth_",
+			"hidden": false,
+			"id": "relation2375276105",
+			"maxSelect": 1,
+			"minSelect": 0,
+			"name": "user",
+			"presentable": false,
+			"required": true,
+			"system": false,
+			"type": "relation"
+		},
+		{
+			"hidden": false,
+			"id": "select616524462",
+			"maxSelect": 1,
+			"name": "pushProvider",
+			"presentable": false,
+			"required": true,
+			"system": false,
+			"type": "select",
+			"values": [
+				"fcm",
+				"apns",
+				"webpush"
+			]
+		},
+		{
+			"autogeneratePattern": "",
+			"hidden": false,
+			"id": "text2481550892",
+			"max": 0,
+			"min": 0,
+			"name": "pushToken",
+			"pattern": "",
+			"presentable": false,
+			"primaryKey": false,
+			"required": true,
+			"system": false,
+			"type": "text"
+		},
+		{
+			"hidden": false,
+			"id": "date2694210546",
+			"max": "",
+			"min": "",
+			"name": "pushRevoked",
+			"presentable": false,
+			"required": false,
+			"system": false,
+			"type": "date"
+		},
+		{
+			"hidden": false,
+			"id": "date1801940630",
+			"max": "",
+			"min": "",
+			"name": "lastSeen",
+			"presentable": false,
+			"required": true,
+			"system": false,
+			"type": "date"
+		},
+		{
+			"hidden": false,
+			"id": "autodate2990389176",
+			"name": "created",
+			"onCreate": true,
+			"onUpdate": false,
+			"presentable": false,
+			"system": false,
+			"type": "autodate"
+		},
+		{
+			"hidden": false,
+			"id": "autodate3332085495",
+			"name": "updated",
+			"onCreate": true,
+			"onUpdate": true,
+			"presentable": false,
+			"system": false,
+			"type": "autodate"
+		}
+	],
+	"indexes": [
+		"CREATE UNIQUE INDEX `idx_fxf7S7uGGq` ON `user_devices` (\n  `user`,\n  `deviceId`\n)",
+		"CREATE INDEX `idx_TwbOFV8Ih0` ON `user_devices` (\n  `pushProvider`,\n  `pushToken`\n)"
+	],
+	"created": "2026-03-21 19:02:53.716Z",
+	"updated": "2026-03-21 19:05:13.886Z",
+	"system": false
+}
